@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About &amp; Contact | DriveEasy Car Rental</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+  <header class="navbar">
+    <nav class="nav-container">
+      <a href="index.html" class="logo">Drive<span>Easy</span></a>
+      <button class="menu-toggle" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cars.html">Browse Cars</a></li>
+        <li><a href="my-reservations.html">My Reservations</a></li>
+        <li><a href="about.html">About &amp; Contact</a></li>
+        <li><a href="dashboard.html" id="nav-dashboard">Dashboard</a></li>
+        <li><a href="login.html" id="nav-login">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="about-intro">
+      <div>
+        <h1>About DriveEasy</h1>
+        <p>DriveEasy is a car rental service that helps customers find a suitable car for a trip or a short period. Instead of calling an office, you can compare our cars by their specifications and daily rates, check availability, choose your dates and see an estimated total before sending a request.</p>
+        <p>Our staff keep the vehicle list and reservation requests up to date, so what you see online is what is waiting for you at pick-up.</p>
+      </div>
+      <img src="images/hero.svg" alt="A car on the road" class="about-image">
+    </section>
+
+    <section class="values">
+      <div class="value card card-body">
+        <h3>Clear prices</h3>
+        <p>Every car shows its daily rate, and the reservation form shows your estimated total before you send it.</p>
+      </div>
+      <div class="value card card-body">
+        <h3>Well-kept cars</h3>
+        <p>All our cars are cleaned and checked before every rental.</p>
+      </div>
+      <div class="value card card-body">
+        <h3>Friendly support</h3>
+        <p>Have a question? Send us a message below and our team will get back to you.</p>
+      </div>
+    </section>
+
+    <section class="contact-layout">
+      <div class="contact-info card card-body">
+        <h2>Contact Information</h2>
+        <p><strong>Address:</strong> Beirut, Lebanon</p>
+        <p><strong>Phone:</strong> <a href="tel:+96176992179">+961 76 992 179</a></p>
+        <p><strong>Email:</strong> <a href="mailto:housseinsw08@gmail.com">housseinsw08@gmail.com</a></p>
+        <p><strong>Opening hours:</strong> Monday to Saturday, 8:00 AM to 6:00 PM</p>
+
+        <h3 class="faq-title">Frequently Asked Questions</h3>
+        <details>
+          <summary>What do I need to rent a car?</summary>
+          <p>A valid driving license and an ID or passport.</p>
+        </details>
+        <details>
+          <summary>Do I pay online?</summary>
+          <p>No. You send a request online and pay when you pick up the car.</p>
+        </details>
+        <details>
+          <summary>Can I cancel my reservation?</summary>
+          <p>Yes. You can cancel a pending request from the My Reservations page.</p>
+        </details>
+      </div>
+
+      <form id="contact-form" class="card card-body" novalidate>
+        <h2>Send Us a Message</h2>
+        <div class="form-group">
+          <label for="contact-name">Name</label>
+          <input type="text" id="contact-name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label for="contact-email">Email</label>
+          <input type="email" id="contact-email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="contact-subject">Subject</label>
+          <select id="contact-subject">
+            <option value="">Choose a subject</option>
+            <option value="Question">Question</option>
+            <option value="Feedback">Feedback</option>
+            <option value="Complaint">Complaint</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" rows="5" placeholder="Write your message here"></textarea>
+        </div>
+        <button type="submit" class="btn btn-block">Send Message</button>
+        <div id="contact-result"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <p class="footer-logo">Drive<span>Easy</span></p>
+        <p>Find the right car for your trip and book it in minutes.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer-links">
+          <li><a href="cars.html">Browse Cars</a></li>
+          <li><a href="my-reservations.html">My Reservations</a></li>
+          <li><a href="about.html">About &amp; Contact</a></li>
+          <li><a href="login.html">Login / Sign-up</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Beirut, Lebanon</p>
+        <p><a href="tel:+96176992179">+961 76 992 179</a></p>
+        <p><a href="mailto:housseinsw08@gmail.com">housseinsw08@gmail.com</a></p>
+      </div>
+    </div>
+    <p class="footer-bottom">&copy; <span id="year"></span> DriveEasy Car Rental.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>
