@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Details | DriveEasy Car Rental</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/car-details.css">
+</head>
+<body>
+  <header class="navbar">
+    <nav class="nav-container">
+      <a href="index.html" class="logo">Drive<span>Easy</span></a>
+      <button class="menu-toggle" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cars.html">Browse Cars</a></li>
+        <li><a href="my-reservations.html">My Reservations</a></li>
+        <li><a href="about.html">About &amp; Contact</a></li>
+        <li><a href="dashboard.html" id="nav-dashboard">Dashboard</a></li>
+        <li><a href="login.html" id="nav-login">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <a href="cars.html" class="back-link">&larr; Back to all cars</a>
+
+    <!-- Shown when no car was selected or the car was deleted -->
+    <div id="car-not-found" class="empty-state hidden">
+      <h2>Car not found</h2>
+      <p>Please choose a car from the list.</p>
+      <a href="cars.html" class="btn">Browse Cars</a>
+    </div>
+
+    <!-- Filled in by js/car-details.js with the car the user clicked on -->
+    <div id="car-content" class="hidden">
+      <div class="details-layout">
+        <div class="details-image card">
+          <img id="details-image" src="images/placeholder.svg" alt="">
+        </div>
+
+        <div class="details-info">
+          <div id="details-badge"></div>
+          <h1 id="details-name"></h1>
+          <p id="details-description" class="details-description"></p>
+          <p class="price details-price"><span id="details-price"></span> <span>/ day</span></p>
+          <button type="button" id="reserve-button" class="btn btn-accent btn-block">Reserve This Car</button>
+        </div>
+      </div>
+
+      <div class="details-bottom">
+        <section class="card card-body">
+          <h2>Specifications</h2>
+          <table class="specs-table">
+            <tr><th>Type</th><td id="spec-type"></td></tr>
+            <tr><th>Year</th><td id="spec-year"></td></tr>
+            <tr><th>Seats</th><td id="spec-seats"></td></tr>
+            <tr><th>Transmission</th><td id="spec-transmission"></td></tr>
+            <tr><th>Fuel</th><td id="spec-fuel"></td></tr>
+            <tr><th>Daily rate</th><td id="spec-price"></td></tr>
+          </table>
+        </section>
+
+        <section class="card card-body">
+          <h2>Availability</h2>
+          <p>Dates already requested or booked for this car:</p>
+          <ul id="booked-list" class="booked-list"></ul>
+          <p class="note">You can reserve any dates that do not overlap these.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <p class="footer-logo">Drive<span>Easy</span></p>
+        <p>Find the right car for your trip and book it in minutes.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer-links">
+          <li><a href="cars.html">Browse Cars</a></li>
+          <li><a href="my-reservations.html">My Reservations</a></li>
+          <li><a href="about.html">About &amp; Contact</a></li>
+          <li><a href="login.html">Login / Sign-up</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Beirut, Lebanon</p>
+        <p><a href="tel:+96176992179">+961 76 992 179</a></p>
+        <p><a href="mailto:housseinsw08@gmail.com">housseinsw08@gmail.com</a></p>
+      </div>
+    </div>
+    <p class="footer-bottom">&copy; <span id="year"></span> DriveEasy Car Rental. Student prototype for COSC 333.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/car-details.js"></script>
+</body>
+</html>
