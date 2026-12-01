@@ -1,0 +1,57 @@
+
+.filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  overflow: visible;
+}
+
+.filter {
+  flex: 1;
+}
+
+.filter label {
+  display: block;
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.filter-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding-bottom: 10px;
+}
+
+.filter-check input {
+  width: auto;
+}
+
+.filter-check label {
+  margin-bottom: 0;
+}
+
+.result-count {
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  .filter {
+    flex: 1 1 40%;
+  }
+}
+
+@media (max-width: 600px) {
+  .filter {
+    flex: 1 1 100%;
+  }
+}
