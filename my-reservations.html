@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reservations | DriveEasy Car Rental</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/my-reservations.css">
+</head>
+<body>
+  <header class="navbar">
+    <nav class="nav-container">
+      <a href="index.html" class="logo">Drive<span>Easy</span></a>
+      <button class="menu-toggle" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cars.html">Browse Cars</a></li>
+        <li><a href="my-reservations.html">My Reservations</a></li>
+        <li><a href="about.html">About &amp; Contact</a></li>
+        <li><a href="dashboard.html" id="nav-dashboard">Dashboard</a></li>
+        <li><a href="login.html" id="nav-login">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>My Reservations</h1>
+    <p class="subtitle">See the status of your requests and cancel a pending one.</p>
+
+    <div id="login-required" class="empty-state card card-body hidden">
+      <h2>Please log in</h2>
+      <p>Log in to see your reservation requests.</p>
+      <a href="login.html" id="login-link" class="btn">Login / Sign-up</a>
+    </div>
+
+    <!-- Filled by js/my-reservations.js -->
+    <div id="reservation-list"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <p class="footer-logo">Drive<span>Easy</span></p>
+        <p>Find the right car for your trip and book it in minutes.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer-links">
+          <li><a href="cars.html">Browse Cars</a></li>
+          <li><a href="my-reservations.html">My Reservations</a></li>
+          <li><a href="about.html">About &amp; Contact</a></li>
+          <li><a href="login.html">Login / Sign-up</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Beirut, Lebanon</p>
+        <p><a href="tel:+96176992179">+961 76 992 179</a></p>
+        <p><a href="mailto:housseinsw08@gmail.com">housseinsw08@gmail.com</a></p>
+      </div>
+    </div>
+    <p class="footer-bottom">&copy; <span id="year"></span> DriveEasy Car Rental.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/my-reservations.js"></script>
+</body>
+</html>
