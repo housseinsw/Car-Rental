@@ -1,0 +1,73 @@
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  text-decoration: none;
+}
+
+.details-layout {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.details-image {
+  flex: 3;
+}
+
+.details-info {
+  flex: 2;
+}
+
+.details-image img {
+  width: 100%;
+}
+
+.details-price span:last-child {
+  color: var(--muted);
+  font-weight: normal;
+  font-size: 1rem;
+}
+
+.details-info h1 {
+  margin-top: 8px;
+}
+
+.details-description {
+  color: var(--muted);
+}
+
+.details-price {
+  font-size: 1.8rem;
+  margin: 16px 0;
+}
+
+.details-bottom {
+  display: flex;
+  gap: 24px;
+  margin-top: 32px;
+  align-items: flex-start;
+}
+
+.details-bottom > section {
+  flex: 1;
+}
+
+.specs-table th {
+  width: 40%;
+  background-color: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.booked-list {
+  margin: 8px 0 0 20px;
+}
+
+@media (max-width: 768px) {
+  .details-layout,
+  .details-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
