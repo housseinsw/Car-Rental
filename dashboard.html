@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Management Dashboard | DriveEasy Car Rental</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header class="navbar">
+    <nav class="nav-container">
+      <a href="index.html" class="logo">Drive<span>Easy</span></a>
+      <button class="menu-toggle" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cars.html">Browse Cars</a></li>
+        <li><a href="my-reservations.html">My Reservations</a></li>
+        <li><a href="about.html">About &amp; Contact</a></li>
+        <li><a href="dashboard.html" id="nav-dashboard">Dashboard</a></li>
+        <li><a href="login.html" id="nav-login">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div id="access-denied" class="alert alert-error hidden">
+      This page is for staff only. Please <a href="login.html" id="login-link">log in with the admin account</a>.
+    </div>
+
+    <div id="dashboard-content" class="hidden">
+      <h1>Management Dashboard</h1>
+      <p class="subtitle">Manage vehicles, availability and reservation requests.</p>
+
+      <section class="dashboard-stats">
+        <div class="stat-card"><span id="count-cars">0</span><p>Vehicles</p></div>
+        <div class="stat-card"><span id="count-available">0</span><p>Available</p></div>
+        <div class="stat-card"><span id="count-pending">0</span><p>Pending requests</p></div>
+      </section>
+
+      <section class="dashboard-section card card-body">
+        <h2 id="car-form-title">Add a Vehicle</h2>
+        <form id="car-form" novalidate>
+          <input type="hidden" id="car-id">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="car-name">Name</label>
+              <input type="text" id="car-name" placeholder="e.g. Toyota Yaris">
+            </div>
+            <div class="form-group">
+              <label for="car-type">Type</label>
+              <select id="car-type">
+                <option value="Sedan">Sedan</option>
+                <option value="SUV">SUV</option>
+                <option value="Hatchback">Hatchback</option>
+                <option value="Luxury">Luxury</option>
+                <option value="Van">Van</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="car-year">Year</label>
+              <input type="number" id="car-year" min="2000" max="2030">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="car-seats">Seats</label>
+              <input type="number" id="car-seats" min="2" max="15">
+            </div>
+            <div class="form-group">
+              <label for="car-transmission">Transmission</label>
+              <select id="car-transmission">
+                <option value="Automatic">Automatic</option>
+                <option value="Manual">Manual</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="car-fuel">Fuel</label>
+              <select id="car-fuel">
+                <option value="Petrol">Petrol</option>
+                <option value="Diesel">Diesel</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Electric">Electric</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="car-price">Price per day ($)</label>
+              <input type="number" id="car-price" min="1">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="car-image">Picture</label>
+            <select id="car-image"></select>
+          </div>
+          <div class="form-group">
+            <label for="car-description">Description</label>
+            <textarea id="car-description" rows="2"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group form-check">
+              <input type="checkbox" id="car-available" checked>
+              <label for="car-available">Available</label>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn" id="car-submit">Add Vehicle</button>
+            <button type="button" class="btn btn-outline hidden" id="cancel-edit">Cancel Edit</button>
+          </div>
+          <div id="car-form-message"></div>
+        </form>
+      </section>
+
+      <section class="dashboard-section card card-body">
+        <h2>Vehicles</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Car</th><th>Type</th><th>Price / day</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="vehicle-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="dashboard-section card card-body">
+        <div class="section-header">
+          <h2>Reservation Requests</h2>
+          <select id="request-filter" aria-label="Filter requests">
+            <option value="all">All</option>
+            <option value="pending" selected>Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Customer</th><th>Car</th><th>Dates</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="request-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="dashboard-section card card-body">
+        <h2>Contact Messages</h2>
+        <div id="message-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <p class="footer-logo">Drive<span>Easy</span></p>
+        <p>Find the right car for your trip and book it in minutes.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer-links">
+          <li><a href="cars.html">Browse Cars</a></li>
+          <li><a href="my-reservations.html">My Reservations</a></li>
+          <li><a href="about.html">About &amp; Contact</a></li>
+          <li><a href="login.html">Login / Sign-up</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Beirut, Lebanon</p>
+        <p><a href="tel:+96176992179">+961 76 992 179</a></p>
+        <p><a href="mailto:housseinsw08@gmail.com">housseinsw08@gmail.com</a></p>
+      </div>
+    </div>
+    <p class="footer-bottom">&copy; <span id="year"></span> DriveEasy Car Rental.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
