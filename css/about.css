@@ -1,0 +1,79 @@
+.about-intro {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.about-intro > div {
+  flex: 3;
+}
+
+.about-image {
+  flex: 2;
+  min-width: 0;
+}
+
+.about-intro p {
+  color: var(--muted);
+}
+
+.about-image {
+  border-radius: var(--radius);
+}
+
+.values {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.value {
+  flex: 1;
+}
+
+.value h3 {
+  color: var(--primary);
+}
+
+.contact-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.contact-layout > * {
+  flex: 1;
+}
+
+.faq-title {
+  margin-top: 24px;
+}
+
+details {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+details p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .about-intro,
+  .values,
+  .contact-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .about-image {
+    width: 100%;
+  }
+}
