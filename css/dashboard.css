@@ -1,0 +1,78 @@
+
+
+.dashboard-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  flex: 1 1 200px;
+  background-color: var(--white);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
+}
+
+.stat-card span {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.stat-card p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.dashboard-section {
+  margin-bottom: 24px;
+}
+
+.table-car {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.table-car img {
+  width: 70px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+td.actions {
+  white-space: nowrap;
+}
+
+td.actions .btn {
+  margin: 2px 0;
+}
+
+td .badge {
+  text-transform: capitalize;
+}
+
+.message {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.message:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 900px) {
+  td.actions {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 600px) {
+  .table-car img {
+    display: none;
+  }
+}
