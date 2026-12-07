@@ -1,7 +1,7 @@
+const savedCarId = localStorage.getItem("selectedCarId");
+const selectedCar = findCarById(Number(savedCarId));
 
-const selectedCar = getCarById(loadData("selectedCarId", 0));
-
-if (selectedCar === null) {
+if (selectedCar === undefined) {
   document.getElementById("car-not-found").classList.remove("hidden");
 } else {
   document.getElementById("car-content").classList.remove("hidden");
@@ -24,6 +24,7 @@ if (selectedCar === null) {
     reserveButton.disabled = true;
     reserveButton.textContent = "Currently Not Available";
   }
+
   document.getElementById("spec-type").textContent = selectedCar.type;
   document.getElementById("spec-year").textContent = selectedCar.year;
   document.getElementById("spec-seats").textContent = selectedCar.seats;

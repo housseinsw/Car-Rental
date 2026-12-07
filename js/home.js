@@ -1,4 +1,3 @@
-undefined and it is skipped.
 const featuredCarIds = [1, 2, 4];
 const featuredContainer = document.getElementById("featured-cars");
 for (let i = 0; i < featuredCarIds.length; i++) {

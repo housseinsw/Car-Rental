@@ -1,4 +1,3 @@
-
 const reservationForm = document.getElementById("reservation-form");
 const carSelect = document.getElementById("car");
 const pickupInput = document.getElementById("pickup-date");
@@ -8,9 +7,8 @@ const emailInput = document.getElementById("email");
 const phoneInput = document.getElementById("phone");
 const notesInput = document.getElementById("notes");
 const formMessage = document.getElementById("form-message");
-const customer = getCurrentUser();
 
-getCars().forEach(function (car) {
+cars.forEach(function (car) {
   if (car.available) {
     const option = document.createElement("option");
     option.value = car.id;
@@ -19,27 +17,28 @@ getCars().forEach(function (car) {
   }
 });
 
-const carFromDetails = getCarById(loadData("selectedCarId", 0));
-if (carFromDetails !== null && carFromDetails.available) {
+const savedCarId = localStorage.getItem("selectedCarId");
+const carFromDetails = findCarById(Number(savedCarId));
+if (carFromDetails !== undefined && carFromDetails.available) {
   carSelect.value = carFromDetails.id;
 }
 
 pickupInput.min = todayString();
 returnInput.min = todayString();
 
-if (customer === null) {
+if (currentUser === null) {
   document.getElementById("login-notice").classList.remove("hidden");
   document.getElementById("submit-button").disabled = true;
   document.getElementById("login-link").addEventListener("click", function () {
-    saveData("redirectAfterLogin", "reservation.html");
+    localStorage.setItem("redirectAfterLogin", "reservation.html");
   });
 } else {
-  nameInput.value = customer.name;
-  emailInput.value = customer.email;
+  nameInput.value = currentUser.name;
+  emailInput.value = currentUser.email;
 }
 
 function updateSummary() {
-  const car = getCarById(carSelect.value);
+  const car = findCarById(carSelect.value);
   let days = 0;
   if (pickupInput.value !== "" && returnInput.value !== "") {
     days = daysBetween(pickupInput.value, returnInput.value);
@@ -50,7 +49,7 @@ function updateSummary() {
   document.getElementById("summary-days").textContent = days;
 
   const summaryImage = document.getElementById("summary-image");
-  if (car === null) {
+  if (car === undefined) {
     summaryImage.src = "images/placeholder.svg";
     document.getElementById("summary-name").textContent = "Select a car";
     document.getElementById("summary-rate").textContent = "$0";
@@ -65,7 +64,6 @@ function updateSummary() {
 
 carSelect.addEventListener("change", updateSummary);
 pickupInput.addEventListener("change", function () {
-  // The return date must come after the pick-up date
   returnInput.min = pickupInput.value;
   updateSummary();
 });
@@ -119,7 +117,6 @@ reservationForm.addEventListener("submit", function (event) {
     valid = false;
   }
 
-  // The car must be free on the chosen dates
   if (valid && isCarBooked(carSelect.value, pickupInput.value, returnInput.value)) {
     showError(pickupInput, "This car is already booked on some of these dates. See its details page for booked dates.");
     valid = false;
@@ -129,14 +126,14 @@ reservationForm.addEventListener("submit", function (event) {
     return;
   }
 
-  const car = getCarById(carSelect.value);
+  const car = findCarById(carSelect.value);
   const days = daysBetween(pickupInput.value, returnInput.value);
 
   const reservation = {
     id: new Date().getTime(),
     carId: car.id,
     carName: car.name,
-    userEmail: customer.email,
+    userEmail: currentUser.email,
     fullName: nameInput.value.trim(),
     email: emailInput.value.trim(),
     phone: phoneInput.value.trim(),
@@ -149,13 +146,12 @@ reservationForm.addEventListener("submit", function (event) {
     createdAt: todayString()
   };
 
-  const reservations = getReservations();
   reservations.push(reservation);
-  saveReservations(reservations);
+  saveReservations();
 
   reservationForm.reset();
-  nameInput.value = customer.name;
-  emailInput.value = customer.email;
+  nameInput.value = currentUser.name;
+  emailInput.value = currentUser.email;
   updateSummary();
 
   showAlert(formMessage, "success", "Your request for the " + car.name + " (" + days + " days, $" +
