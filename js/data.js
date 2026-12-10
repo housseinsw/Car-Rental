@@ -288,3 +288,146 @@ function loadMessages() {
     return [];
   }
 }
+let messages = loadMessages();
+
+function saveMessages() {
+  try {
+    localStorage.setItem("messages", JSON.stringify(messages));
+    return true;
+  } catch (error) {
+    console.error("Unable to save messages:", error);
+    return false;
+  }
+}
+function daysBetween(start, end) {
+  const msPerDay = 1000 * 60 * 60 * 24;
+  const difference = new Date(end).getTime() - new Date(start).getTime();
+  return Math.round(difference / msPerDay);
+}
+function todayString() {
+  const now = new Date();
+  let month = now.getMonth() + 1;
+  let day = now.getDate();
+  if (month < 10) {
+    month = "0" + month;
+  }
+  if (day < 10) {
+    day = "0" + day;
+  }
+  return now.getFullYear() + "-" + month + "-" + day;
+}
+
+function isValidEmail(email) {
+  const at = email.indexOf("@");
+  const dot = email.lastIndexOf(".");
+  if (email.indexOf(" ") !== -1) {
+    return false;
+  }
+  return at > 0 && dot > at + 1 && dot < email.length - 1;
+}
+
+// A phone number: 8 to 15 digits, spaces allowed, may start with +
+function isValidPhone(phone) {
+  let digits = 0;
+  for (let i = 0; i < phone.length; i++) {
+    const ch = phone[i];
+    if (ch >= "0" && ch <= "9") {
+      digits++;
+    } else if (ch === "+" && i === 0) {
+      // allowed
+    } else if (ch !== " ") {
+      return false;
+    }
+  }
+  return digits >= 8 && digits <= 15;
+}
+function hasLettersAndNumbers(text) {
+  let hasLetter = false;
+  let hasDigit = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i].toLowerCase();
+    if (ch >= "a" && ch <= "z") {
+      hasLetter = true;
+    } else if (ch >= "0" && ch <= "9") {
+      hasDigit = true;
+    }
+  }
+  return hasLetter && hasDigit;
+}
+
+function showError(input, message) {
+  const error = document.createElement("p");
+  error.className = "error-message";
+  error.textContent = message;
+  input.parentElement.appendChild(error);
+  input.classList.add("invalid");
+}
+
+function clearErrors(form) {
+  const errors = form.querySelectorAll(".error-message");
+  errors.forEach(function (error) {
+    error.remove();
+  });
+  const fields = form.querySelectorAll(".invalid");
+  fields.forEach(function (field) {
+    field.classList.remove("invalid");
+  });
+}
+
+function showAlert(container, type, text) {
+  container.innerHTML = "";
+  const box = document.createElement("div");
+  box.className = "alert alert-" + type;
+  box.textContent = text;
+  container.appendChild(box);
+}
+
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className !== "") {
+    element.className = className;
+  }
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+  return element;
+}
+
+function makeAvailabilityBadge(car) {
+  if (car.available) {
+    return makeElement("span", "badge badge-success", "Available");
+  }
+  return makeElement("span", "badge badge-danger", "Not available");
+}
+
+function createCarCard(car) {
+  const card = makeElement("article", "card car-card");
+
+  const image = makeElement("img", "car-image");
+  image.src = car.image;
+  image.alt = car.name;
+  card.appendChild(image);
+
+  const body = makeElement("div", "card-body");
+
+  const titleRow = makeElement("div", "card-title-row");
+  titleRow.appendChild(makeElement("h3", "", car.name));
+  titleRow.appendChild(makeAvailabilityBadge(car));
+  body.appendChild(titleRow);
+
+  body.appendChild(makeElement("p", "car-meta", car.type + " · " + car.seats + " seats · " + car.transmission));
+
+  const price = makeElement("p", "price", "$" + car.pricePerDay + " ");
+  price.appendChild(makeElement("span", "", "/ day"));
+  body.appendChild(price);
+
+  const button = makeElement("button", "btn btn-block", "View Details");
+  button.type = "button";
+  button.addEventListener("click", function () {
+    openCarPage(car.id, "car-details.html");
+  });
+  body.appendChild(button);
+
+  card.appendChild(body);
+  return card;
+}
