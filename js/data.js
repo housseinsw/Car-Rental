@@ -157,3 +157,134 @@ function openCarPage(carId, page) {
   localStorage.setItem("selectedCarId", String(carId));
   window.location.href = page;
 }
+function loadReservations() {
+  try {
+    const raw = localStorage.getItem("reservations");
+    if (raw === null) return [];
+    const data = JSON.parse(raw);
+    if (!Array.isArray(data)) return [];
+    return data.filter(function(reservation) {
+      return reservation !== null && typeof reservation === "object" &&
+        !Array.isArray(reservation) &&
+        typeof reservation.id === "number" &&
+        typeof reservation.carId === "number" &&
+        typeof reservation.status === "string";
+    });
+  } catch (error) {
+    console.error("Unable to restore reservations:", error);
+    return [];
+  }
+}
+
+let reservations = loadReservations();
+
+function saveReservations() {
+  try {
+    localStorage.setItem("reservations", JSON.stringify(reservations));
+    return true;
+  } catch (error) {
+    console.error("Unable to save reservations:", error);
+    return false;
+  }
+}
+
+function getActiveReservations(carId) {
+  return reservations.filter(function(reservation) {
+    return reservation.carId === Number(carId) &&
+      (reservation.status === "pending" || reservation.status === "approved");
+  });
+}
+
+function isCarBooked(carId, pickupDate, returnDate) {
+  const active = getActiveReservations(carId);
+  for (let i = 0; i < active.length; i++) {
+    if (pickupDate < active[i].returnDate && returnDate > active[i].pickupDate) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function loadUsers() {
+  try {
+    const raw = localStorage.getItem("users");
+    if (raw === null) return defaultUsers;  
+    const data = JSON.parse(raw);
+    if (!Array.isArray(data)) return defaultUsers;
+    return data.filter(function(user) {
+      return user !== null && typeof user === "object" &&
+        !Array.isArray(user) &&
+        typeof user.name === "string" &&
+        typeof user.email === "string" &&
+        typeof user.password === "string";
+    });
+  } catch (error) {
+    console.error("Unable to restore users:", error);
+    return defaultUsers;
+  }
+}
+
+let users = loadUsers();
+
+function saveUsers() {
+  try {
+    localStorage.setItem("users", JSON.stringify(users));
+    return true;
+  } catch (error) {
+    console.error("Unable to save users:", error);
+    return false;
+  }
+}
+
+function loadCurrentUser() {
+  try {
+    const raw = localStorage.getItem("currentUser");
+    if (raw === null) return null;   // nobody is logged in
+    const data = JSON.parse(raw);
+    if (data === null || typeof data !== "object" || typeof data.email !== "string") return null;
+    return data;
+  } catch (error) {
+    console.error("Unable to restore the logged-in user:", error);
+    return null;
+  }
+}
+
+let currentUser = loadCurrentUser();
+
+function saveCurrentUser() {
+  try {
+    localStorage.setItem("currentUser", JSON.stringify(currentUser));
+    return true;
+  } catch (error) {
+    console.error("Unable to save the logged-in user:", error);
+    return false;
+  }
+}
+
+function logout() {
+  localStorage.removeItem("currentUser");
+  currentUser = null;
+}
+
+function isAdmin() {
+  return currentUser !== null && currentUser.role === "admin";
+}
+
+
+function loadMessages() {
+  try {
+    const raw = localStorage.getItem("messages");
+    if (raw === null) return [];
+    const data = JSON.parse(raw);
+    if (!Array.isArray(data)) return [];
+    return data.filter(function(message) {
+      return message !== null && typeof message === "object" &&
+        !Array.isArray(message) &&
+        typeof message.name === "string" &&
+        typeof message.message === "string";
+    });
+  } catch (error) {
+    console.error("Unable to restore messages:", error);
+    return [];
+  }
+}
